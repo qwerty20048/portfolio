@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ven Kamsi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050810;
+  --surface:#0d1117;
+  --surface2:#131a24;
+  --border:#1e2d3d;
+  --accent:#00d084;
+  --accent2:#0094ff;
+  --text:#e8edf2;
+  --muted:#5a7289;
+  --dim:#2a3f52;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Mono',monospace;
+  font-size:14px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+section{scroll-margin-top:80px}
+
+/* grain overlay */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.4;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 3rem;
+  border-bottom:1px solid var(--border);
+  background:rgba(5,8,16,0.85);
+  backdrop-filter:blur(12px);
+  z-index:100;
+}
+.nav-logo{
+  font-family:'Fraunces',serif;
+  font-size:1.2rem;
+  font-weight:600;
+  color:var(--accent);
+  letter-spacing:-0.02em;
+}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--text)}
+
+/* SECTIONS */
+section{
+  position:relative;z-index:1;
+  padding:8rem 3rem;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding-top:10rem;
+}
+.hero-label{
+  font-size:11px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.hero-label::before{
+  content:'';
+  display:inline-block;
+  width:24px;height:1px;
+  background:var(--accent);
+}
+h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(3rem,7vw,6rem);
+  font-weight:300;
+  line-height:1.05;
+  letter-spacing:-0.03em;
+  color:var(--text);
+  margin-bottom:2rem;
+}
+h1 em{
+  font-style:italic;
+  color:var(--accent);
+}
+.hero-sub{
+  max-width:520px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:3rem;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.75rem 1.75rem;
+  border-radius:2px;
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.06em;
+  text-decoration:none;
+  transition:all 0.2s;
+  cursor:pointer;
+  border:none;
+}
+.btn-primary{
+  background:var(--accent);
+  color:#050810;
+  font-weight:500;
+}
+.btn-primary:hover{background:#00b870}
+.btn-outline{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+.hero-stats{
+  display:flex;gap:3rem;
+  margin-top:5rem;
+  padding-top:3rem;
+  border-top:1px solid var(--border);
+}
+.stat-item{}
+.stat-num{
+  font-family:'Fraunces',serif;
+  font-size:2.2rem;
+  font-weight:600;
+  color:var(--text);
+  line-height:1;
+}
+.stat-label{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin-top:0.4rem;
+}
+
+/* SECTION HEADERS */
+.section-header{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:4rem;
+}
+.section-num{
+  font-size:11px;
+  color:var(--accent);
+  letter-spacing:0.15em;
+}
+h2{
+  font-family:'Fraunces',serif;
+  font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:300;
+  letter-spacing:-0.02em;
+  color:var(--text);
+}
+.section-line{
+  flex:1;height:1px;
+  background:var(--border);
+}
+
+/* ABOUT */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:start;
+}
+.about-text p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin-bottom:1.2rem;
+}
+.about-text p span{color:var(--text)}
+.skills-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+}
+.skill-block{}
+.skill-cat{
+  font-size:10px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:0.6rem;
+}
+.skill-list{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* PROJECTS */
+.projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.project-card{
+  background:var(--surface);
+  padding:2.5rem;
+  transition:background 0.2s;
+  cursor:default;
+  position:relative;
+  overflow:hidden;
+}
+.project-card::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;
+  width:0;height:2px;
+  background:var(--accent);
+  transition:width 0.3s;
+}
+.project-card:hover{background:var(--surface2)}
+.project-card:hover::after{width:100%}
+.project-card.featured{
+  grid-column:span 2;
+  background:var(--surface2);
+}
+.project-tag{
+  font-size:10px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:1rem;
+}
+.project-title{
+  font-family:'Fraunces',serif;
+  font-size:1.4rem;
+  font-weight:300;
+  color:var(--text);
+  margin-bottom:0.75rem;
+  letter-spacing:-0.01em;
+}
+.project-desc{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:1.5rem;
+}
+.project-stack{
+  display:flex;flex-wrap:wrap;gap:0.4rem;
+  margin-bottom:1.5rem;
+}
+.tag{
+  font-size:10px;
+  padding:0.2rem 0.6rem;
+  border:1px solid var(--dim);
+  color:var(--muted);
+  letter-spacing:0.04em;
+}
+.project-link{
+  font-size:11px;
+  color:var(--accent2);
+  text-decoration:none;
+  letter-spacing:0.06em;
+  transition:color 0.2s;
+}
+.project-link:hover{color:var(--text)}
+.featured-inner{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  align-items:center;
+}
+.featured-meta{}
+.featured-visual{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:2rem;
+  font-size:11px;
+  color:var(--dim);
+  line-height:2;
+}
+.featured-visual .line{display:flex;align-items:center;gap:0.8rem}
+.featured-visual .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);flex-shrink:0;
+}
+.featured-visual .dot.blue{background:var(--accent2)}
+.featured-visual .dot.dim{background:var(--dim)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-item{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:2rem;
+  padding:2rem 0;
+  border-bottom:1px solid var(--border);
+}
+.exp-item:first-child{border-top:1px solid var(--border)}
+.exp-date{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:0.06em;
+  padding-top:0.2rem;
+}
+.exp-role{
+  font-family:'Fraunces',serif;
+  font-size:1.1rem;
+  font-weight:300;
+  color:var(--text);
+  margin-bottom:0.3rem;
+}
+.exp-company{
+  font-size:11px;
+  color:var(--accent);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin-bottom:0.8rem;
+}
+.exp-bullets{
+  list-style:none;
+  display:flex;flex-direction:column;gap:0.4rem;
+}
+.exp-bullets li{
+  font-size:12px;
+  color:var(--muted);
+  padding-left:1rem;
+  position:relative;
+}
+.exp-bullets li::before{
+  content:'—';
+  position:absolute;left:0;
+  color:var(--dim);
+}
+
+/* CONTACT */
+#contact{text-align:center;padding-bottom:10rem}
+#contact h2{margin-bottom:1rem}
+.contact-sub{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:3rem;
+}
+.contact-email{
+  font-family:'Fraunces',serif;
+  font-size:clamp(1.5rem,3vw,2.5rem);
+  font-weight:300;
+  color:var(--text);
+  text-decoration:none;
+  border-bottom:1px solid var(--border);
+  padding-bottom:0.5rem;
+  transition:color 0.2s,border-color 0.2s;
+  display:inline-block;
+  margin-bottom:3rem;
+  letter-spacing:-0.02em;
+}
+.contact-email:hover{color:var(--accent);border-color:var(--accent)}
+.social-links{display:flex;gap:2rem;justify-content:center}
+.social-links a{
+  font-size:11px;
+  color:var(--muted);
+  text-decoration:none;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.social-links a:hover{color:var(--accent)}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:1;
+}
+.footer-copy{font-size:11px;color:var(--dim)}
+.footer-tag{font-size:11px;color:var(--dim)}
+
+/* CURSOR dot */
+.cursor{
+  width:6px;height:6px;
+  background:var(--accent);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.1s;
+  mix-blend-mode:screen;
+}
+@media(hover:none),(max-width:768px){.cursor{display:none}}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.fade-up{
+  opacity:0;
+  animation:fadeUp 0.6s ease forwards;
+}
+.fade-up:nth-child(1){animation-delay:0.1s}
+.fade-up:nth-child(2){animation-delay:0.2s}
+.fade-up:nth-child(3){animation-delay:0.3s}
+.fade-up:nth-child(4){animation-delay:0.4s}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1rem}
+  .nav-links a{font-size:10px;letter-spacing:0.06em}
+  .nav-logo{font-size:1rem}
+  section{padding:5rem 1.5rem;scroll-margin-top:70px}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .skills-grid{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .projects-grid{grid-template-columns:1fr;gap:1px}
+  .project-card.featured{grid-column:span 1}
+  .project-card{padding:2rem 1.5rem}
+  .featured-inner{grid-template-columns:1fr;gap:2rem}
+  .exp-item{grid-template-columns:1fr;gap:0.5rem;padding:1.5rem 0}
+  .hero-stats{gap:1.5rem;flex-wrap:wrap}
+  .stat-item{min-width:calc(50% - 0.75rem)}
+  .hero-cta{flex-direction:column;align-items:flex-start}
+  .btn{width:auto}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;padding:2rem 1.5rem}
+  h1{font-size:3rem}
+  .contact-email{font-size:1.5rem;word-break:break-all}
+  .social-links{flex-wrap:wrap;gap:1.5rem}
+}
+@media(max-width:480px){
+  .nav-links{gap:0.7rem}
+  .nav-links a{font-size:9px}
+  .hero-label{font-size:10px}
+  h1{font-size:2.3rem}
+  .skills-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="nav-logo">VK</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-label fade-up">Available for Summer 2026 internships</div>
+  <h1 class="fade-up">Ven Kamsi.<br><em>Data &amp; Engineering.</em></h1>
+  <p class="hero-sub fade-up">
+    Final year CS — Data Analytics student at Trent University.
+    Co-founder of Blitz Speed Dating. I build data pipelines,
+    ML models, and the products people actually use.
+  </p>
+  <div class="hero-cta fade-up">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats fade-up">
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Projects Shipped</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Startup Co-Founded</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Internships</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2026</div>
+      <div class="stat-label">Graduating</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a final year <span>Computer Science — Data Analytics</span> student at Trent University with a strong interest in software engineering. I like working across the full stack — from Kafka pipelines and XGBoost models to React Native apps and Vue.js dashboards.</p>
+      <p>I co-founded <span>Blitz Speed Dating</span>, a video-first matching platform built on WebRTC. I've handled everything from the real-time pairing engine to the product analytics dashboard that drives our decisions.</p>
+      <p>I've interned at two early-stage startups, shipping features and data infrastructure across both roles. I'm currently <span>open to Summer 2026 internships</span> in data analytics or software engineering.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-cat">Languages</div>
+        <div class="skill-list">Python<br>JavaScript / TS<br>SQL<br>R<br>Bash</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Data / ML</div>
+        <div class="skill-list">Pandas, NumPy<br>scikit-learn<br>XGBoost, SHAP<br>HuggingFace<br>Plotly, Streamlit</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Engineering</div>
+        <div class="skill-list">React / RN<br>Node.js, Flask<br>Vue.js, FastAPI<br>WebRTC<br>REST APIs</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Cloud / Infra</div>
+        <div class="skill-list">AWS (EC2, S3)<br>PostgreSQL<br>MongoDB, Redis<br>Kafka, Docker<br>GitHub Actions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <!-- FEATURED: Blitz -->
+    <div class="project-card featured">
+      <div class="featured-inner">
+        <div class="featured-meta">
+          <div class="project-tag">Featured — Co-founded</div>
+          <div class="project-title">Blitz Speed Dating</div>
+          <div class="project-desc">Video-first speed dating platform — Omegle meets Tinder. Built the WebRTC peer-to-peer matching engine, Redis-backed pairing queue, and a Plotly Dash analytics dashboard. Fully self-built and deployed on AWS.</div>
+          <div class="project-stack">
+            <span class="tag">WebRTC</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Redis</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Plotly Dash</span>
+          </div>
+          <a href="https://blitz-speed-dating.com/home" target="_blank" class="project-link">blitz-speed-dating.com &rarr;</a>
+        </div>
+        <div class="featured-visual">
+          <div class="line"><span class="dot"></span>WebRTC peer connection established</div>
+          <div class="line"><span class="dot blue"></span>Match rate: 67.3% (+8% vs last week)</div>
+          <div class="line"><span class="dot"></span>Session avg duration: 4m 22s</div>
+          <div class="line"><span class="dot dim"></span>Redis pairing queue: healthy</div>
+          <div class="line"><span class="dot blue"></span>Deployed on AWS (EC2, RDS, S3)</div>
+          <div class="line"><span class="dot dim"></span>Analytics dashboard: live</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ChurnSight -->
+    <div class="project-card">
+      <div class="project-tag">Data / ML</div>
+      <div class="project-title">ChurnSight</div>
+      <div class="project-desc">Customer churn prediction platform. XGBoost classifier with SHAP explainability — upload a CSV, get a churn probability and top 5 risk drivers per customer in real time.</div>
+      <div class="project-stack">
+        <span class="tag">Python</span>
+        <span class="tag">XGBoost</span>
+        <span class="tag">SHAP</span>
+        <span class="tag">Flask</span>
+        <span class="tag">React</span>
+      </div>
+      <a href="https://github.com/qwerty20048/churnsight" target="_blank" class="project-link">github &rarr;</a>
+    </div>
+
+    <!-- CityPulse -->
+    <div class="project-card">
+      <div class="project-tag">Data Analytics</div>
+      <div class="project-title">CityPulse</div>
+      <div class="project-desc">Urban mobility analytics dashboard for Toronto bikeshare data. 500k trip records, KMeans geospatial clustering to identify underserved zones, interactive Plotly Dash dashboard.</div>
+      <div class="project-stack">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">Plotly Dash</span>
+        <span class="tag">Docker</span>
+      </div>
+      <a href="https://github.com/qwerty20048/citypulse" target="_blank" class="project-link">github &rarr;</a>
+    </div>
+
+    <!-- SentimentStream -->
+    <div class="project-card">
+      <div class="project-tag">Real-Time / NLP</div>
+      <div class="project-title">SentimentStream</div>
+      <div class="project-desc">Real-time Reddit sentiment pipeline. Kafka to DistilBERT to MongoDB at ~2,000 posts/min. Live Streamlit dashboard tracks sentiment shifts per subreddit with 30-day TTL.</div>
+      <div class="project-stack">
+        <span class="tag">Kafka</span>
+        <span class="tag">HuggingFace</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Docker</span>
+      </div>
+      <a href="https://github.com/qwerty20048/sentimentstream" target="_blank" class="project-link">github &rarr;</a>
+    </div>
+
+    <!-- NutriLens -->
+    <div class="project-card">
+      <div class="project-tag">Mobile / Full-Stack</div>
+      <div class="project-title">NutriLens</div>
+      <div class="project-desc">Cross-platform food nutrition tracker. Barcode scanner, fuzzy food search with Levenshtein ranking, daily macro ring, streak gamification, JWT auth. iOS and Android.</div>
+      <div class="project-stack">
+        <span class="tag">React Native</span>
+        <span class="tag">Expo</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Redux</span>
+      </div>
+      <a href="https://github.com/qwerty20048/nutrilens" target="_blank" class="project-link">github &rarr;</a>
+    </div>
+
+    <!-- AutoGrade -->
+    <div class="project-card">
+      <div class="project-tag">NLP / Education</div>
+      <div class="project-title">AutoGrade</div>
+      <div class="project-desc">NLP-powered short-answer assignment grader. TF-IDF and BERT semantic similarity grades responses in under 10 seconds. Piloted at Trent University grading 600+ submissions.</div>
+      <div class="project-stack">
+        <span class="tag">Python</span>
+        <span class="tag">BERT</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Vue.js</span>
+        <span class="tag">SQLite</span>
+      </div>
+      <a href="https://github.com/qwerty20048/autograde" target="_blank" class="project-link">github &rarr;</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-date">2023 — Present</div>
+      <div>
+        <div class="exp-role">Co-Founder &amp; Lead Engineer</div>
+        <div class="exp-company">Blitz Speed Dating</div>
+        <ul class="exp-bullets">
+          <li>Built WebRTC peer-to-peer video matching engine with sub-200ms connection setup</li>
+          <li>Designed PostgreSQL schema with Redis-backed queue for real-time user pairing</li>
+          <li>Built Plotly Dash analytics dashboard — drove 34% improvement in match completion rate through A/B testing</li>
+          <li>Grew platform organically, managing full DevOps lifecycle on AWS</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">May — Aug 2024</div>
+      <div>
+        <div class="exp-role">Data Analytics Intern</div>
+        <div class="exp-company">Novathread Labs</div>
+        <ul class="exp-bullets">
+          <li>Developed ETL pipelines in Python ingesting 10M+ daily records into Snowflake</li>
+          <li>Built Tableau dashboards for logistics KPIs used weekly by C-suite</li>
+          <li>Reduced pipeline runtime by 40% via incremental loading and query optimisation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Sep — Dec 2023</div>
+      <div>
+        <div class="exp-role">Junior Software Developer</div>
+        <div class="exp-company">Axiom Softworks</div>
+        <ul class="exp-bullets">
+          <li>Shipped five feature releases in React and Node.js within a two-month sprint cycle</li>
+          <li>Increased Jest test coverage from 52% to 81%</li>
+          <li>Automated PDF report generation with FastAPI microservice, saving 4 hours per week</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">2022 — 2026</div>
+      <div>
+        <div class="exp-role">BSc Computer Science — Data Analytics</div>
+        <div class="exp-company">Trent University</div>
+        <ul class="exp-bullets">
+          <li>Relevant coursework: Data Mining, Machine Learning, Database Systems, Statistical Modelling</li>
+          <li>Google Data Analytics Professional Certificate — 2026</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header" style="justify-content:center;text-align:center">
+    <span class="section-num">04</span>
+    <h2>Get in Touch</h2>
+  </div>
+  <p class="contact-sub">Open to internship opportunities for Summer 2026</p>
+  <a href="mailto:venkamsi0@gmail.com" class="contact-email">venkamsi0@gmail.com</a>
+  <div class="social-links">
+    <a href="https://github.com/qwerty20048" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/ven-kamsi-a292b23a1" target="_blank">LinkedIn</a>
+    <a href="https://blitz-speed-dating.com/home" target="_blank">Blitz</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">Ven Kamsi &mdash; 2026</div>
+  <div class="footer-tag">Built with HTML &middot; No frameworks</div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX - 3 + 'px';
+  cursor.style.top  = e.clientY - 3 + 'px';
+});
+
+// Scroll-triggered fade in for sections
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.project-card, .exp-item, .about-grid, .skill-block').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
